@@ -1,13 +1,106 @@
 
 @import "tailwindcss";
 
-html,
-body,
-#app {
-  min-height: 100%;
+:root {
+	/* Surfaces */
+	--bg: #ffffff;
+	--ink: #0d1533;
+	--muted: #45506e;
+	--soft: #eaeeff;
+	--card: #ffffff;
+	--line: #c5cef5;
+
+	/* Brand */
+	--brand: #1f3fd1;
+	--on-brand: #ffffff;
+
+	/* Primary button */
+	--button-bg: #ff8a1f;
+	--button-text: #0d1533;
+	--button-hover: #f07808;
+
+	/* Secondary button */
+	--button-secondary-bg: transparent;
+	--button-secondary-text: #1f3fd1;
+	--button-secondary-border: #1f3fd1;
+
+	/* Special blue sections */
+	--hero-bg: #1f3fd1;
+	--hero-text: #ffffff;
+
+	color-scheme: light;
 }
 
-body {
-  margin: 0;
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #0c1022;
+		--ink: #eef0fa;
+		--muted: #b3badb;
+		--soft: #161c38;
+		--card: #131931;
+		--line: #34407a;
+
+		--brand: #9db0ff;
+		--on-brand: #0c1022;
+
+		--button-bg: #ffae57;
+		--button-text: #0d1533;
+		--button-hover: #ffc17e;
+
+		--button-secondary-bg: transparent;
+		--button-secondary-text: #b9c7ff;
+		--button-secondary-border: #9db0ff;
+
+		--hero-bg: #161f49;
+		--hero-text: #ffffff;
+
+		color-scheme: dark;
+	}
 }
 
+:root[data-theme="dark"] {
+	--bg: #0c1022;
+	--ink: #eef0fa;
+	--muted: #b3badb;
+	--soft: #161c38;
+	--card: #131931;
+	--line: #34407a;
+
+	--brand: #9db0ff;
+	--on-brand: #0c1022;
+
+	--button-bg: #ffae57;
+	--button-text: #0d1533;
+	--button-hover: #ffc17e;
+
+	--button-secondary-bg: transparent;
+	--button-secondary-text: #b9c7ff;
+	--button-secondary-border: #9db0ff;
+
+	--hero-bg: #161f49;
+	--hero-text: #ffffff;
+
+	color-scheme: dark;
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-padding-top: 5rem;
+	}
+
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--ink);
+	}
+}
+
+@keyframes pull {
+	45% {
+		transform: translateY(8px);
+	}
+}
